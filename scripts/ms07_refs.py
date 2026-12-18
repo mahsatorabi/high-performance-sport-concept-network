@@ -152,7 +152,7 @@ para(d, "Records retrieved: 623. Exclusions after screening: Retracted (3), Note
 page_break(d)
 h1(d, "Appendix B. High-frequency unigram exclusion list (criterion C3f)")
 
-para(d, "Criterion C3f removes candidate unigrams that appear in a standard high-frequency English word list. The filter is applied to unigrams only; multiword domain expressions are retained. The complete list used in the analysis (n = 3,478 tokens) is reproduced below and is also provided as tables/AppendixB_high_frequency_unigrams.txt in the analysis repository.", indent=False)
+para(d, "Criterion C3f removes candidate unigrams that appear in a standard high-frequency English word list. The filter is applied to unigrams only; multiword domain expressions are retained. The complete list used in the analysis (n = 1,193 unique tokens (1,195 entries in source list)) is reproduced below and is also provided as tables/AppendixB_high_frequency_unigrams.txt in the analysis repository.", indent=False)
 
 import pathlib, csv
 from collections import defaultdict

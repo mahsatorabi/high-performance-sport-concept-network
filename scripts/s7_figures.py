@@ -114,37 +114,67 @@ fig.suptitle("Anisotropy correction: raw embeddings encode a single common direc
 save(fig, "F3_anisotropy.png")
 
 # ================================================================ F4  tau calibration
-rows = list(csv.DictReader(open(os.path.join(DATA, "benchmark_tau.csv"), encoding="utf-8-sig")))
-prof = json.load(open(os.path.join(DATA, "tau_selected.json"), encoding="utf-8"))
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.6))
-pr = [(float(r["prec"]), float(r["rec"]), float(r["f1"]), int(r["n_fam"])) for r in rows]
-a1.plot([p[0] for p in pr], [p[1] for p in pr], "o-", ms=3, color="#1f4e79", lw=1.1,
-        label="precision")
-a1.plot([p[0] for p in pr], [p[2] for p in pr], "s--", ms=3, color="#c0504d", lw=1.1,
-        label="F1")
-a1.set_xlim(0.55, 0.80)
-a1.set_ylim(0, 1.08)
-a1.set_xlabel("tau (complete-linkage cut)")
-a1.set_ylabel("score")
-a1.set_title("a  Audit-benchmark performance", loc="left")
-a1.legend(frameon=False)
-prf = prof["profile"]
-a2.plot([p[0] for p in prf], [p[1] for p in prf], "o-", ms=3.5, color="#1f4e79", lw=1.2)
-a2.axhline(0.95, color="#c0504d", ls="--", lw=1.0)
-a2.text(0.52, 0.955, "0.95 target", fontsize=6.8, color="#c0504d")
-sel = [p for p in prf if abs(p[0] - 0.702) < 1e-6]
-if sel:
-    a2.scatter([sel[0][0]], [sel[0][1]], s=45, facecolor="#e8a33d", zorder=5)
-    a2.annotate("tau=0.70\ncumulative precision %.3f" % sel[0][1],
-                (sel[0][0], sel[0][1]), textcoords="offset points", xytext=(12, -18),
-                fontsize=6.8, color="#a8712a",
-                arrowprops=dict(arrowstyle="->", color="#a8712a", lw=0.8))
-a2.set_xlabel("tau")
-a2.set_ylabel("cumulative audited precision")
-a2.set_ylim(0.80, 1.02)
-a2.set_xlim(0.50, 0.95)
-a2.set_title("b  Manual audit (74 merges adjudicated)", loc="left")
+bench = list(csv.DictReader(open(os.path.join(DATA, "benchmark_tau.csv"), encoding="utf-8-sig")))
+audit = [r for r in csv.DictReader(open(os.path.join(DATA, "manual_audit_sample.csv"),
+                                         encoding="utf-8-sig")) if r.get("verdict","") != ""]
+sel = json.load(open(os.path.join(DATA, "tau_selected.json"), encoding="utf-8"))
+TAU = sel["tau"]
+
+taus = np.array([float(r["tau"]) for r in bench])
+prec = np.array([float(r["prec"]) for r in bench])
+
+band = collections.defaultdict(lambda: [0, 0])
+for r in audit:
+    b = round(float(r["sim"]) * 20) / 20.0
+    band[b][0] += 1
+    band[b][1] += int(r["verdict"])
+bands = sorted(band)
+bn = [band[b][0] for b in bands]
+bp = [band[b][1] / band[b][0] for b in bands]
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.7))
+
+a1.axhline(1.0, color="#4f8a3d", lw=3.0, alpha=0.28, zorder=1)
+a1.plot(taus, prec, "-", lw=1.6, color="#4f8a3d")
+a1.axvline(TAU, color="#c0504d", lw=1.1, ls=":")
+a1.set_xlim(0.15, 0.98)
+a1.set_ylim(0.90, 1.05)
+a1.set_yticks([0.90, 0.95, 1.00])
+a1.set_xlabel("tau")
+a1.set_ylabel("benchmark precision")
+a1.set_title("a  Safety benchmark: saturated", loc="left", fontsize=8.5)
+a1.text(0.30, 0.935, "precision = 1.00 at every tau tested:\nno false merges occur, so the\n"
+                     "benchmark certifies safety but\ncannot select a threshold",
+        fontsize=6.3, color="#444", ha="left", va="bottom")
+a1.grid(axis="y", lw=0.4, color="#e4e4e4")
+a1.annotate("selected\ntau", xy=(TAU, 0.915), fontsize=6.0, color="#c0504d",
+            ha="center", va="bottom")
+
+cols = ["#c0504d" if p < 0.95 else "#4f8a3d" for p in bp]
+x = np.arange(len(bands))
+a2.bar(x, bp, width=0.68, color=cols, edgecolor="white", lw=0.5)
+a2.axhline(0.95, color="#1f4e79", lw=1.2, ls="--")
+a2.set_xticks(x)
+a2.set_xticklabels(["%.2f" % b for b in bands], fontsize=6.2, rotation=45)
+a2.set_ylim(0, 1.30)
+a2.set_xlabel("concept similarity (band midpoint)")
+a2.set_ylabel("audited precision")
+a2.set_title("b  Manual audit: %d merges adjudicated" % len(audit), loc="left",
+             fontsize=8.5)
+a2.grid(axis="y", lw=0.4, color="#ececec")
+for xi, (pv, n) in enumerate(zip(bp, bn)):
+    a2.text(xi, pv + 0.025, "%d/%d" % (round(pv * n), n), ha="center", fontsize=5.7,
+            color="#333")
+if 0.80 in bands:
+    a2.axvspan(bands.index(0.80) - 0.5, len(bands) - 0.5, color="#4f8a3d", alpha=0.055,
+               zorder=0)
+a2.text(0.6, 1.24, "shaded region: every\nmerge above tau is\njudged correct",
+        fontsize=6.0, color="#3d6b28", ha="left", va="top")
+a2.text(len(bands) - 0.55, 1.24, "tau = %.3f\nprecision %.3f" % (TAU, sel["precision"]),
+        fontsize=6.4, color="#a8712a", ha="right", va="top")
+
 fig.suptitle("SEMCON threshold calibration", fontsize=9.5, weight="bold", y=1.03)
+fig.tight_layout(rect=[0, 0, 1, 0.97])
 save(fig, "F4_tau_calibration.png")
 
 # ================================================================ F5  network
