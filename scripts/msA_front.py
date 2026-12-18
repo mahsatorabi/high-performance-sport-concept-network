@@ -32,21 +32,21 @@ para(d, "A Scopus corpus of 604 records (448 published between 2013 and 2025) wa
         "measured with UMAP and HDBSCAN topic modelling; national differences with "
         "false-discovery-rate-corrected proportion tests.", indent=False)
 para(d, "Three results stand out. The network is markedly modular (Q = 0.446, against a null of "
-        "0.220 with SD 0.004; z = +64.3, p < .004), so the field is a genuine community "
+        "0.220 with SD 0.0035; z = +64.3, p < .004), so the field is a genuine community "
         "structure. Yet the concepts holding that structure together are largely missing from "
-        "how the field describes itself: only 8.3% of concept mentions occur in titles, and "
-        "title-level betweenness tracks full-text betweenness at just rho = 0.39. Third, the "
+        "how the field describes itself: the median title/full-text provenance ratio is 0.083, "
+        "and title-level betweenness tracks full-text betweenness at just rho = 0.39. Third, the "
         "three pillars are segregated. Shortest paths between concepts cross pillar boundaries "
         "less often than chance would predict (0.950 observed, 0.963 null, z = -4.16). The "
         "ecosystem framing turns out to be prescriptive rather than descriptive. Cross-national "
-        "differences are real (topic by country chi-square = 180.6, V = 0.267, p < .001).",
-     indent=False)
+        "differences are real (topic by country chi-square = 180.6, V = 0.267, p < .001).", indent=False)
 para(d, "The methods matter as much as the findings. A single-query search inflates its own "
         "vocabulary 3.67-fold relative to matched controls. Connected components over a "
         "thresholded similarity graph chain nonsense. Raw neural embeddings are too anisotropic "
         "(+0.81 mean cosine between unrelated concepts) to consolidate anything without "
         "mean-centring. SEMCON addresses all three and is calibrated by hand adjudication of 95 "
-        "sampled merges (audited precision 0.957).", indent=False)
+        "candidate merges (audited precision 0.957 for the 70 merges at or above the selected "
+        "threshold; 67/70 correct).", indent=False)
 
 p = d.add_paragraph()
 p.paragraph_format.line_spacing = 2.0
@@ -64,7 +64,7 @@ bullet(d, "The high-performance sport concept network is significantly modular "
           "(z = +64.3 against a degree-preserving null).")
 bullet(d, "Governance, innovation and talent development are segregated literatures, not an "
           "integrated ecosystem.")
-bullet(d, "Only 8.3% of concept mentions appear in titles; integrative concepts are "
+bullet(d, "The median title/full-text provenance ratio is 0.083; integrative concepts are "
           "structurally invisible in the field's framing.")
 bullet(d, "Single-query retrieval inflates search-string vocabulary 3.67-fold and distorts "
           "conventional co-word networks.")
@@ -108,7 +108,7 @@ para(d, "The obvious reason nobody has done this is that the relevant concepts h
         "ecosystem model predicts.")
 
 para(d, "Science mapping is the obvious tool. Co-word analysis reconstructs a field's concepts "
-        "from the terms that co-occur across its documents (Callon et al., 1986; He, 1999), and "
+        "from the terms that co-occur across its documents (Callon, Law, & Rip, 1986; He, 1999), and "
         "it has been applied to sport before (Wollny et al., 2023; Liu et al., 2024). It suits "
         "this question because what we want to know about is conceptual rather than citational. "
         "Applied to a bounded domain, though, it runs into a specific difficulty, and we want to "
@@ -189,7 +189,7 @@ para(d, "Sport governance research is a mature subfield with real conceptual app
         "sport movement, and argue that the state's role in elite sport is neither dominant nor "
         "withdrawing. A review of sport policy research from 2000 to 2020 found that close to "
         "half of all studies worked at the meso level, with governance theory and the SPLISS "
-        "model the most-used frameworks (Chien, 2022). Of the three pillars we examine, "
+        "model the most-used frameworks (Ouyang et al., 2023). Of the three pillars we examine, "
         "governance is the one most likely to hold together internally.")
 
 h2(d, "2.3 Innovation, technology and analytics")
@@ -205,7 +205,7 @@ para(d, "Technological innovation in sport has grown fast, driven by wearables, 
 h2(d, "2.4 Talent development and the athlete pathway")
 para(d, "The talent literature is the most developed and the most contested of the three. "
         "Reviews have settled on a vocabulary of stages, detection, identification, "
-        "development, selection (Johnston et al., 2017; Zhao et al., 2024), and they keep "
+        "development, selection (Johnston et al., 2018; Zhao et al., 2024), and they keep "
         "arriving at the same uncomfortable place: evidence for predictive validity is weak, "
         "especially at young ages (Vaeyens et al., 2008; Till & Baker, 2020). The recent "
         "umbrella review pulled out eight overarching and forty-four phase-specific determinants "

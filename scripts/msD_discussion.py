@@ -24,7 +24,7 @@ para(d, "That settles how the ecosystem question should be put. An integrated fi
         "than between them.")
 
 h2(d, "5.2 Where the field is structurally invisible")
-para(d, "Only 8.3% of concept mentions appear in titles, and title-level betweenness "
+para(d, "The median title/full-text provenance ratio is 0.083, and title-level betweenness "
         "correlates with full-text betweenness at rho = 0.39. Titles and keywords agree closely "
         "with each other (0.71) because both are short, self-selected and written to signal; "
         "neither tracks the full text.")
@@ -173,8 +173,8 @@ h1(d, "6. Conclusion")
 para(d, "We built and validated a concept network for high-performance sport research and used "
         "it to test three claims embedded in its description as an ecosystem. The field is "
         "modular beyond chance (Q = 0.446, z = +64.3). Its integrative concepts are largely "
-        "missing from its own framing: 8.3% of mentions occur in titles, and title-level "
-        "centrality tracks full-text centrality at rho = 0.39. And its three commonly asserted "
+        "missing from its own framing: the median title/full-text provenance ratio is 0.083, and "
+        "title-level centrality tracks full-text centrality at rho = 0.39. And its three commonly asserted "
         "pillars are segregated, with cross-pillar traffic below chance (z = -4.16) while "
         "bridging sits evenly across them rather than in any one. The ecosystem framing is best "
         "read as a prescription rather than a description, and integration is a research gap "

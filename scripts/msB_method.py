@@ -220,10 +220,13 @@ para(d, "An automatic screen checks this independently. Every multi-member famil
         "for antonyms from a curated list (public/private, elite/mass, competitive/cooperation, "
         "traditional/modern, global/local and others) and for pairs sharing a word but scoring "
         "below 0.60. At the chosen tau, none of the 56 multi-member families trips either "
-        "criterion, putting family-construction error at or below 1.000. The screen is not "
-        "vacuous: at the rejected threshold of 0.42 it flags 18 of 453 families, genuine antonym "
-        "errors included. Sweeping the family-size cap from 3 to 12 leaves the partition "
-        "unchanged, since no family exceeds three members.")
+        "criterion. This is a diagnostic screen, not an error-rate estimate: a clean screen does "
+        "not rule out false merges outside those rules. The direct error estimate is the manual "
+        "audit, which gives audited precision 0.957 for the 70 merges at or above the selected "
+        "threshold (3 incorrect of 70; 95% Wilson interval for the error rate 1.5% to 11.9%). "
+        "The screen is not vacuous: at the rejected threshold of 0.42 it flags 18 of 453 "
+        "families, genuine antonym errors included. Sweeping the family-size cap from 3 to 12 "
+        "leaves the partition unchanged, since no family exceeds three members.")
 
 h2(d, "3.7 Network construction")
 para(d, "The document-by-concept matrix is binary. Nodes fall inside a specificity window: at "
@@ -237,16 +240,17 @@ para(d, "Edges are admitted against a null rather than a threshold. For each pai
         "documents, which preserves document and concept degrees exactly while destroying "
         "topical association. Thirty draws give a usable null per pair. An edge is kept when raw "
         "co-occurrence is at least 3 and the null z-score is at least 2.5, which yields 5,061 "
-        "edges.")
+        "edges on the 669-node specificity-windowed set (mean degree 15.1, density 0.023).")
 
-table_caption(d, "Table 4. Edge-admission sensitivity to the null-calibrated threshold.")
+table_caption(d, "Table 4. Sensitivity of the final null-calibrated network to the z threshold.")
 table(d,
-      ["z threshold", "1.0", "1.5", "2.0", "2.5", "3.0", "4.0"],
-      [["Edges retained", "27,694", "19,851", "13,478", "8,846", "5,906", "2,562"],
-       ["Mean degree", "64.1", "46.0", "31.2", "20.5", "13.7", "5.9"]],
-      widths=[1.7, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85])
-figure_caption(d, "Computed on the specificity-windowed node set before parameters were "
-                  "finalised; the chosen operating point is z >= 2.5.")
+      ["z threshold", "2.5 (selected)", "3.0", "3.5", "4.0", "4.5"],
+      [["Edges retained", "5,061", "3,580", "2,501", "1,783", "1,292"],
+       ["Mean degree", "15.1", "10.7", "7.5", "5.3", "3.9"]],
+      widths=[1.8, 1.0, 0.8, 0.8, 0.8, 0.8])
+figure_caption(d, "Counts are computed from the final saved edge list (all retained edges satisfy co-occurrence >= 3 "
+                  "and z >= 2.5 by construction), so thresholds below 2.5 are outside the final network and are not "
+                  "shown. The selected operating point is z >= 2.5.")
 
 h2(d, "3.8 Centrality, communities and the structural null")
 para(d, "Centrality is measured on the weighted network: strength, closeness, betweenness, "
@@ -292,7 +296,7 @@ h2(d, "3.10 Temporal and cross-national inference")
 para(d, "Periods are 2013-2016, 2017-2019, 2020-2021 and 2022-2025, the third isolating the "
         "pandemic surge and the distinct literature around it. Topic-by-period association uses "
         "chi-square on the full contingency table rather than per-cell tests, which would inflate "
-        "the error rate. Cramér's V is reported alongside, because a significant chi-square at "
+        "the error rate. Cramer's V is reported alongside, because a significant chi-square at "
         "this corpus size can sit on a negligible effect, as is the count of cells with expected "
         "frequency below 5. Direction is an emergence parameter: the topic's share from 2021 "
         "onward minus the corpus baseline, declines scored the same way on the pre-2020 share, "

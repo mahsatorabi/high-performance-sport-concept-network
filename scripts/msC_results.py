@@ -56,11 +56,13 @@ para(d, "The safety benchmark is saturated and cannot discriminate thresholds, w
         "audit was needed. Audited precision is erratic below about 0.80 (0.00 at 0.50, 0.40 at "
         "0.60, 0.29 at 0.65, 0.86 at 0.70, 0.71 at 0.75) and perfect at every band from 0.85 up, "
         "where all 45 judged merges were correct. The pre-registered rule gives tau = 0.729 at "
-        "cumulative precision 0.957 (Figure 3). The automatic screen flags none of the 56 "
-        "multi-member families, so family-construction error is at or below 1.000. It is not "
-        "vacuous: at the rejected 0.42 it flags 18 of 453 families, real antonym errors "
-        "included. Sweeping the family-size cap from 3 to 12 changes nothing, since no family "
-        "exceeds three members.")
+        "cumulative precision 0.957 (Figure 3), based on 67 correct merges out of 70 adjudicated "
+        "at or above the threshold (error rate 4.3%, 95% Wilson interval 1.5% to 11.9%). The "
+        "automatic screen flags none of the 56 multi-member families; as a rule-based diagnostic "
+        "it complements, but does not replace, this audit-based estimate. It is not vacuous: at "
+        "the rejected 0.42 it flags 18 of 453 families, real antonym errors included. Sweeping "
+        "the family-size cap from 3 to 12 changes nothing, since no family exceeds three "
+        "members.")
 
 para(d, "Agreement between semantic families and independently computed co-occurrence "
         "communities is very low: adjusted Rand 0.002, NMI 0.477. That is not a failure. "
@@ -73,8 +75,9 @@ para(d, "669 nodes, 5,061 edges, density 0.0226, mean degree 15.1, two isolated 
         "peaks at resolution 1.1 with ten communities (Figure 4).")
 
 para(d, "The modularity is not an artefact of the corpus. Observed Q = 0.446 against a "
-        "configuration-model null of 0.220 (SD 0.004) over 300 randomisations: z = +64.3, "
-        "one-sided p = .003, the smallest attainable with 300 draws. The null is what makes this "
+        "configuration-model null of 0.220 (SD 0.0035) over 300 randomisations: z = +64.3, "
+        "one-sided p = .003, the smallest attainable with 300 draws (values from the saved null "
+        "distribution: Q = 0.4458, null mean = 0.2196, SD = 0.00352). The null is what makes this "
         "claim worth making, since a random graph with the same degrees already reaches 0.220. "
         "Roughly half the raw modularity is degree heterogeneity. The field's community "
         "structure exceeds chance by about a factor of two.")
@@ -113,8 +116,9 @@ figure_caption(d, "Figure 5. Null-model validation. (a) Modularity across the re
                   "betweenness: integrative positions are rare.")
 
 h2(d, "4.6 Framing versus intellectual infrastructure")
-para(d, "The median provenance ratio, a family's title-level share divided by its full-document "
-        "share, is 0.083. Only 8.3% of concept mentions appear in titles. The rest sit in "
+para(d, "The median provenance ratio, a family's title-layer document frequency divided by its full-text "
+        "document frequency, is 0.083. In other words, for a typical concept only 8.3% as many "
+        "documents mention it in the title as mention it in the full record. The rest sit in "
         "abstracts, doing the intellectual work without signalling front membership.")
 
 para(d, "That is not cosmetic. Spearman correlation of betweenness ranks is 0.713 between titles "
@@ -215,10 +219,10 @@ para(d, "The noise share is worth a sentence. These are not failures: HDBSCAN se
 
 h2(d, "4.9 Thematic evolution")
 para(d, "Composition shifts across periods, though modestly. The topic-by-period table gives "
-        "chi-square = 47.18 on 24 degrees of freedom, p = .003, Cramér's V = 0.187 (Figure 8). "
+        "chi-square = 47.18 on 24 degrees of freedom, p = .003, Cramer's V = 0.187 (Figure 8). "
         "Nine of thirty-six cells have expected frequency below 5, which limits what the test "
-        "can carry and is why effect size is reported alongside. The effect is real but not "
-        "large: around 19% of the variance in topic membership tracks period.")
+        "can carry and is why effect size is reported alongside. The association is statistically "
+        "detectable but small in magnitude (V = 0.187 on a 0-1 scale).")
 
 figure(d, r"D:\Uni of Birjand\articles\adel\article1\figures\F10_temporal.png", 6.6)
 figure_caption(d, "Figure 8. Thematic evolution. (a) Topic prevalence across four periods "
